@@ -1,0 +1,11 @@
+{
+  "name": "team-skills",
+  "plugins": [
+    {
+      "name": "git-helpers",
+      "source": "./plugins/git-helpers/plugin",
+      "description": "Claude Code plugin bundling git workflow skills.",
+      "version": "1.0.0"
+    }
+  ]
+}

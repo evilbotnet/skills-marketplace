@@ -1,0 +1,18 @@
+schema: 1
+id: test-writer
+kind: agent
+version: 1.0.0
+summary: Subagent that writes table-driven tests for existing code.
+description: |
+  A focused subagent that reads the code under test, mirrors the project's
+  existing test conventions, and writes table-driven tests covering happy
+  paths, edge cases, and error paths. It runs the tests before reporting.
+usage: |
+  Install for your tool, then delegate: "use the test-writer agent to cover
+  internal/foo". On Claude Code it becomes a subagent; on OpenCode it is
+  available as a subagent mode.
+examples:
+  - prompt: "Use the test-writer agent to add tests for the parser package"
+tools: [claude, opencode]
+tags: [testing, agents]
+maintainer: evilbotnet

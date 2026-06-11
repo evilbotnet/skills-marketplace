@@ -1,0 +1,19 @@
+schema: 1
+id: conventional-commits
+kind: skill
+version: 1.0.0
+summary: Write Conventional Commits messages from staged changes.
+description: |
+  Generates commit messages following the Conventional Commits 1.0.0 spec
+  (type(scope): subject, body, footers) by inspecting the staged diff.
+  Keeps subjects under 72 chars and explains the why in the body.
+usage: |
+  Stage your changes first. The skill inspects the staged diff, infers type
+  and scope, and proposes a message. It never commits without confirmation.
+examples:
+  - prompt: "Write a commit message for my staged changes"
+  - prompt: "Commit this as a fix with scope auth"
+    note: "Pins type/scope, skill fills in subject and body"
+tools: [all]
+tags: [git, commits, workflow]
+maintainer: evilbotnet

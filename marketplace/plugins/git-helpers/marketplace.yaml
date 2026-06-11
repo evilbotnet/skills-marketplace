@@ -1,0 +1,16 @@
+schema: 1
+id: git-helpers
+kind: plugin
+version: 1.0.0
+summary: Claude Code plugin bundling git workflow skills.
+description: |
+  A Claude Code plugin packaging git workflow helpers (branch cleanup,
+  PR descriptions) as skills. Installable via quiver or natively with
+  `claude plugin marketplace add`.
+usage: |
+  Claude Code only. After install, skills appear as /git-helpers:<skill>.
+examples:
+  - prompt: "/git-helpers:pr-description"
+tools: [claude]
+tags: [git, plugin]
+maintainer: evilbotnet

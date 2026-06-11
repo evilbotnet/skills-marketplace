@@ -1,0 +1,21 @@
+schema: 1
+id: code-review
+kind: skill
+version: 1.0.0
+summary: Structured code review with severity-ranked findings.
+description: |
+  Reviews staged or specified changes and reports findings ranked by
+  severity (blocker / major / minor / nit), each with file:line references
+  and a suggested fix. Focuses on correctness, security, and maintainability
+  rather than style.
+usage: |
+  Stage the changes you want reviewed (`git add`), then invoke the skill.
+  You can scope the review by naming files or a focus area in your prompt.
+examples:
+  - prompt: "Review my staged changes"
+    note: "Full review across all dimensions"
+  - prompt: "Review src/auth/ for security issues"
+    note: "Scopes the checklist to security"
+tools: [claude, codex, opencode, pi]
+tags: [review, quality, git]
+maintainer: evilbotnet
