@@ -1,0 +1,48 @@
+<svg width="104ch" height="30em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve">
+    <style>
+        * {
+            font-family: Menlo, Monaco, monospace, monospace;
+            font-size: 13px;
+        }
+        tspan, text {
+            font-variant-ligatures: none;
+            dominant-baseline: central;
+            white-space: pre;
+            fill: #bbbbbb;
+        }
+        .bg {
+            stroke-width: "0.5px";
+        }
+        <!-- Foreground ANSI colors -->
+        .fa8 { fill: #555555; }
+        .fa13 { fill: #ff55ff; }
+        <!-- Background custom colors -->
+        .bc0 { stroke: #5f5fd7; fill: #5f5fd7; }
+        <!-- Foreground custom colors -->
+        .fc0 { fill: #ffffd7; }
+        .fc1 { fill: #af5faf; }
+        .fc2 { fill: #878787; }
+        .fc3 { fill: #5f5f5f; }
+    </style>
+    <rect width="100%" height="100%" x="0" y="0" style="fill: #000000"/>
+<g class="bg">
+<rect x="3ch" y="0em" width="22ch" height="1em" class="bc0"/>
+</g>
+<text x="0ch" y="0.5em"><tspan>    </tspan><tspan class="fc0">quiver — marketplace </tspan></text>
+<text x="0ch" y="2.5em"><tspan> </tspan><tspan class="fc1">│ </tspan><tspan class="fa13">[agent] </tspan><tspan>test-writer</tspan></text>
+<text x="0ch" y="3.5em"><tspan> </tspan><tspan class="fc1">│ v1.0.0 · claude, opencode · Subagent that writes table-driven tests for existing code.</tspan></text>
+<text x="0ch" y="5.5em"><tspan>   </tspan><tspan class="fa13">[plugin] </tspan><tspan>git-helpers</tspan></text>
+<text x="0ch" y="6.5em"><tspan>   </tspan><tspan class="fc2">v1.0.0 · claude · Claude Code plugin bundling git workflow skills.</tspan></text>
+<text x="0ch" y="8.5em"><tspan>   </tspan><tspan class="fa13">[skill] </tspan><tspan>code-review</tspan></text>
+<text x="0ch" y="9.5em"><tspan>   </tspan><tspan class="fc2">v1.0.0 · claude, codex, opencode, pi · Structured code review with severity-ranked findings.</tspan></text>
+<text x="0ch" y="11.5em"><tspan>   </tspan><tspan class="fa13">[skill] </tspan><tspan>conventional-commits</tspan></text>
+<text x="0ch" y="12.5em"><tspan>   </tspan><tspan class="fc2">v1.0.0 · all tools · Write Conventional Commits messages from staged changes.</tspan></text>
+<text x="0ch" y="14.5em"><tspan>   </tspan><tspan class="fa13">[skill] </tspan><tspan>debug-root-cause</tspan></text>
+<text x="0ch" y="15.5em"><tspan>   </tspan><tspan class="fc2">v1.0.0 · all tools · Systematic root-cause debugging instead of symptom patching.</tspan></text>
+<text x="0ch" y="17.5em"><tspan>   </tspan><tspan class="fa13">[skill] </tspan><tspan>dependency-audit</tspan></text>
+<text x="0ch" y="18.5em"><tspan>   </tspan><tspan class="fc2">v1.0.0 · all tools · Audit project dependencies for risk, bloat, and staleness.</tspan></text>
+<text x="0ch" y="20.5em"><tspan>   </tspan><tspan class="fa13">[skill] </tspan><tspan>readme-writer</tspan></text>
+<text x="0ch" y="21.5em"><tspan>   </tspan><tspan class="fc2">v1.0.0 · all tools · Write or refresh a README grounded in the actual codebase.</tspan></text>
+<text x="0ch" y="27.5em"><tspan>   </tspan><tspan class="fc3">↑/k up • ↓/j down • / filter • enter details • i install • p profiles • L launch • r re-sync • q quit</tspan></text>
+<text x="0ch" y="28.5em"><tspan> </tspan><tspan class="fa8">7 items</tspan></text>
+</svg>

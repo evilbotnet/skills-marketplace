@@ -25,6 +25,28 @@ In the TUI: `enter` shows an item's summary, usage instructions, and example
 prompts · `i` installs it (pick tool, pick global/project scope) · `p`
 manages model profiles · `L` launches a tool with a profile applied.
 
+## A look around
+
+Browse the marketplace — every item carries a version, compatible tools,
+and a one-line summary:
+
+![browse screen](docs/img/browse.svg)
+
+`enter` opens the detail view with usage instructions and copyable example
+prompts:
+
+![detail screen](docs/img/detail.svg)
+
+`i` installs — quiver shows which tools are actually on your PATH and only
+offers compatible ones:
+
+![install screen](docs/img/install.svg)
+
+`L` launches: pick a tool and a profile, review the exact command and
+environment (secret values are never displayed), confirm:
+
+![launch preview](docs/img/launch.svg)
+
 Everything is also scriptable:
 
 ```sh

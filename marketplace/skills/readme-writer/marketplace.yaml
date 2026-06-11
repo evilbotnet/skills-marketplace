@@ -1,0 +1,20 @@
+schema: 1
+id: readme-writer
+kind: skill
+version: 1.0.0
+summary: Write or refresh a README grounded in the actual codebase.
+description: |
+  Produces a README from what the code actually does — build commands from
+  the real build files, usage from the real CLI flags, structure from the
+  real tree — instead of plausible-sounding boilerplate. Also audits an
+  existing README for claims that no longer match the code.
+usage: |
+  Run it at a repo root. Ask for a new README or an audit/refresh of the
+  existing one. Mention the audience (users vs contributors) to set depth.
+examples:
+  - prompt: "Write a README for this project"
+  - prompt: "Audit the README — flag anything that's no longer true"
+    note: "Checks commands, flags, and paths against the actual code"
+tools: [all]
+tags: [docs, onboarding]
+maintainer: evilbotnet

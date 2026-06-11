@@ -52,3 +52,37 @@ items:
       - git
       - commits
       - workflow
+  - id: debug-root-cause
+    kind: skill
+    version: 1.0.0
+    summary: Systematic root-cause debugging instead of symptom patching.
+    path: skills/debug-root-cause
+    artifact: skills/debug-root-cause/skill
+    tools:
+      - all
+    tags:
+      - debugging
+      - quality
+  - id: dependency-audit
+    kind: skill
+    version: 1.0.0
+    summary: Audit project dependencies for risk, bloat, and staleness.
+    path: skills/dependency-audit
+    artifact: skills/dependency-audit/skill
+    tools:
+      - all
+    tags:
+      - security
+      - dependencies
+      - maintenance
+  - id: readme-writer
+    kind: skill
+    version: 1.0.0
+    summary: Write or refresh a README grounded in the actual codebase.
+    path: skills/readme-writer
+    artifact: skills/readme-writer/skill
+    tools:
+      - all
+    tags:
+      - docs
+      - onboarding

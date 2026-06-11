@@ -1,0 +1,34 @@
+<svg width="63ch" height="30em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve">
+    <style>
+        * {
+            font-family: Menlo, Monaco, monospace, monospace;
+            font-size: 13px;
+        }
+        tspan, text {
+            font-variant-ligatures: none;
+            dominant-baseline: central;
+            white-space: pre;
+            fill: #bbbbbb;
+        }
+        .bg {
+            stroke-width: "0.5px";
+        }
+        .bold {
+            font-weight: bold;
+        }
+        <!-- Foreground ANSI colors -->
+        .fa8 { fill: #555555; }
+        .fa12 { fill: #5555ff; }
+    </style>
+    <rect width="100%" height="100%" x="0" y="0" style="fill: #000000"/>
+<text x="0ch" y="0.5em"><tspan> </tspan><tspan class="bold fa12">launch</tspan></text>
+<text x="0ch" y="2.5em"><tspan> tool:    Claude Code</tspan></text>
+<text x="0ch" y="3.5em"><tspan> profile: team-litellm</tspan></text>
+<text x="0ch" y="5.5em"><tspan> command: claude --model qwen3-coder</tspan></text>
+<text x="0ch" y="6.5em"><tspan> env: ANTHROPIC_API_KEY=&lt;value of $LITELLM_API_KEY&gt;</tspan></text>
+<text x="0ch" y="7.5em"><tspan> env: ANTHROPIC_BASE_URL=http://litellm.internal:4000/v1</tspan></text>
+<text x="0ch" y="8.5em"><tspan> env: ANTHROPIC_MODEL=qwen3-coder</tspan></text>
+<text x="0ch" y="10.5em"><tspan> press enter to launch — quiver hands this terminal to the tool</tspan></text>
+<text x="0ch" y="12.5em"><tspan> </tspan><tspan class="fa8">enter select · esc back</tspan></text>
+<text x="0ch" y="13.5em"><tspan> </tspan><tspan class="fa8">7 items</tspan></text>
+</svg>

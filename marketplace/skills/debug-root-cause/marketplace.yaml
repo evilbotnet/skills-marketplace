@@ -1,0 +1,20 @@
+schema: 1
+id: debug-root-cause
+kind: skill
+version: 1.0.0
+summary: Systematic root-cause debugging instead of symptom patching.
+description: |
+  Drives a disciplined debugging loop: reproduce first, form a hypothesis,
+  instrument, observe, and only then fix. Prevents the classic failure mode
+  of patching the symptom while the underlying bug survives.
+usage: |
+  Describe the failure (error message, stack trace, or behavior) and how to
+  trigger it if known. The skill insists on a reproduction before any fix
+  and reports the root cause separately from the patch.
+examples:
+  - prompt: "Debug why the login endpoint returns 500 intermittently"
+  - prompt: "This test fails only in CI — find the root cause"
+    note: "Good for environment-dependent failures"
+tools: [all]
+tags: [debugging, quality]
+maintainer: evilbotnet

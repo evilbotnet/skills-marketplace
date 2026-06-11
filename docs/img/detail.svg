@@ -1,0 +1,52 @@
+<svg width="99ch" height="30em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve">
+    <style>
+        * {
+            font-family: Menlo, Monaco, monospace, monospace;
+            font-size: 13px;
+        }
+        tspan, text {
+            font-variant-ligatures: none;
+            dominant-baseline: central;
+            white-space: pre;
+            fill: #bbbbbb;
+        }
+        .bg {
+            stroke-width: "0.5px";
+        }
+        .bold {
+            font-weight: bold;
+        }
+        <!-- Foreground ANSI colors -->
+        .fa8 { fill: #555555; }
+        <!-- Background custom colors -->
+        .bc0 { stroke: #5f5fff; fill: #5f5fff; }
+        .bc1 { stroke: #2c2c2c; fill: #2c2c2c; }
+        <!-- Foreground custom colors -->
+        .fc0 { fill: #ffff87; }
+        .fc1 { fill: #dddddd; }
+        .fc2 { fill: #00afff; }
+        .fc3 { fill: #ff5f5f; }
+    </style>
+    <rect width="100%" height="100%" x="0" y="0" style="fill: #000000"/>
+<g class="bg">
+<rect x="3ch" y="1em" width="13ch" height="1em" class="bc0"/>
+<rect x="40ch" y="13em" width="9ch" height="1em" class="bc1"/>
+<rect x="5ch" y="18em" width="26ch" height="1em" class="bc1"/>
+<rect x="5ch" y="19em" width="38ch" height="1em" class="bc1"/>
+</g>
+<text x="0ch" y="1.5em"><tspan>    </tspan><tspan class="bold fc0">code-review                                                                                    </tspan></text>
+<text x="0ch" y="3.5em"><tspan>   </tspan><tspan class="bold fc1">skill </tspan><tspan class="fc1">· v1.0.0 · tools: claude, codex, opencode, pi · tags: review, quality, git                </tspan></text>
+<text x="0ch" y="5.5em"><tspan>   </tspan><tspan class="fc1">Structured code review with severity-ranked findings.                                           </tspan></text>
+<text x="0ch" y="7.5em"><tspan>   </tspan><tspan class="fc1">Reviews staged or specified changes and reports findings ranked by severity (blocker / major /  </tspan></text>
+<text x="0ch" y="8.5em"><tspan>   </tspan><tspan class="fc1">minor / nit), each with file:line references and a suggested fix. Focuses on correctness,       </tspan></text>
+<text x="0ch" y="9.5em"><tspan>   </tspan><tspan class="fc1">security, and maintainability rather than style.                                                </tspan></text>
+<text x="0ch" y="11.5em"><tspan>   </tspan><tspan class="bold fc2">## Usage                                                                                        </tspan></text>
+<text x="0ch" y="13.5em"><tspan>   </tspan><tspan class="fc1">Stage the changes you want reviewed ( </tspan><tspan class="fc3">git add </tspan><tspan class="fc1">), then invoke the skill. You can scope the review</tspan></text>
+<text x="0ch" y="14.5em"><tspan>   </tspan><tspan class="fc1">by naming files or a focus area in your prompt.                                                 </tspan></text>
+<text x="0ch" y="16.5em"><tspan>   </tspan><tspan class="bold fc2">## Example prompts                                                                              </tspan></text>
+<text x="0ch" y="18.5em"><tspan>   </tspan><tspan class="fc1">•  </tspan><tspan class="fc3">Review my staged changes  </tspan><tspan class="fc1">— Full review across all dimensions                                </tspan></text>
+<text x="0ch" y="19.5em"><tspan>   </tspan><tspan class="fc1">•  </tspan><tspan class="fc3">Review src/auth/ for security issues  </tspan><tspan class="fc1">— Scopes the checklist to security                     </tspan></text>
+<text x="0ch" y="21.5em"><tspan>   </tspan><tspan class="fc1">Maintained by evilbotnet                                                                        </tspan></text>
+<text x="0ch" y="27.5em"><tspan> </tspan><tspan class="fa8">i install · esc back · ↑/↓ scroll</tspan></text>
+<text x="0ch" y="28.5em"><tspan> </tspan><tspan class="fa8">7 items</tspan></text>
+</svg>

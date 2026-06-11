@@ -1,0 +1,33 @@
+<svg width="48ch" height="30em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve">
+    <style>
+        * {
+            font-family: Menlo, Monaco, monospace, monospace;
+            font-size: 13px;
+        }
+        tspan, text {
+            font-variant-ligatures: none;
+            dominant-baseline: central;
+            white-space: pre;
+            fill: #bbbbbb;
+        }
+        .bg {
+            stroke-width: "0.5px";
+        }
+        .bold {
+            font-weight: bold;
+        }
+        <!-- Foreground ANSI colors -->
+        .fa8 { fill: #555555; }
+        .fa10 { fill: #55ff55; }
+        .fa12 { fill: #5555ff; }
+    </style>
+    <rect width="100%" height="100%" x="0" y="0" style="fill: #000000"/>
+<text x="0ch" y="0.5em"><tspan> </tspan><tspan class="bold fa12">install code-review</tspan></text>
+<text x="0ch" y="2.5em"><tspan> choose a tool:</tspan></text>
+<text x="0ch" y="4.5em"><tspan> </tspan><tspan class="bold fa12">&gt; </tspan><tspan>Claude Code    </tspan><tspan class="fa10">detected </tspan><tspan class="fa8">2.1.144 (Claude Code)</tspan></text>
+<text x="0ch" y="5.5em"><tspan>   OpenCode       </tspan><tspan class="fa10">detected </tspan><tspan class="fa8">1.3.9</tspan></text>
+<text x="0ch" y="6.5em"><tspan>   Codex CLI      </tspan><tspan class="fa8">not detected on PATH</tspan></text>
+<text x="0ch" y="7.5em"><tspan>   Pi             </tspan><tspan class="fa8">not detected on PATH</tspan></text>
+<text x="0ch" y="9.5em"><tspan> </tspan><tspan class="fa8">enter select · esc back</tspan></text>
+<text x="0ch" y="10.5em"><tspan> </tspan><tspan class="fa8">7 items</tspan></text>
+</svg>

@@ -1,0 +1,21 @@
+schema: 1
+id: dependency-audit
+kind: skill
+version: 1.0.0
+summary: Audit project dependencies for risk, bloat, and staleness.
+description: |
+  Reviews the dependency manifest(s): flags unmaintained or deprecated
+  packages, known-vulnerable versions (via the ecosystem's audit tooling),
+  duplicate/overlapping libraries, and heavyweight deps used for one
+  function. Produces a prioritized action list, not just a dump.
+usage: |
+  Run at a repo root. Works with go.mod, package.json, requirements.txt /
+  pyproject.toml, Cargo.toml, and Gemfile. Ask for a full audit or scope it
+  ("just security", "just bloat").
+examples:
+  - prompt: "Audit our dependencies"
+  - prompt: "Which of our npm packages are unmaintained or replaceable?"
+    note: "Scopes to staleness and bloat, skips CVE scanning"
+tools: [all]
+tags: [security, dependencies, maintenance]
+maintainer: evilbotnet

@@ -23,8 +23,8 @@ func TestLoadItemsReferenceTree(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(items) != 4 {
-		t.Fatalf("got %d items, want 4", len(items))
+	if len(items) != 7 {
+		t.Fatalf("got %d items, want 7", len(items))
 	}
 	byID := map[string]Item{}
 	for _, it := range items {
@@ -90,8 +90,8 @@ func TestGenerateAndCheck(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(idx.Items) != 4 {
-		t.Fatalf("index has %d items, want 4", len(idx.Items))
+	if len(idx.Items) != 7 {
+		t.Fatalf("index has %d items, want 7", len(idx.Items))
 	}
 
 	// stale index must fail Check
