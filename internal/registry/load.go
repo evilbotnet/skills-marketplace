@@ -25,6 +25,18 @@ var artifactDirNames = map[Kind]string{
 
 const agentArtifactFile = "agent.md"
 
+// RootIn locates the marketplace root inside a repo checkout: either the
+// checkout itself or a marketplace/ subdirectory (the monorepo layout this
+// project's template uses).
+func RootIn(checkout string) (string, error) {
+	for _, dir := range []string{checkout, filepath.Join(checkout, "marketplace")} {
+		if _, err := os.Stat(filepath.Join(dir, "registry.yaml")); err == nil {
+			return dir, nil
+		}
+	}
+	return "", fmt.Errorf("no registry.yaml found in %s (or its marketplace/ subdirectory) — is this a quiver marketplace?", checkout)
+}
+
 // LoadMarketplace parses registry.yaml at the marketplace root.
 func LoadMarketplace(root string) (Marketplace, error) {
 	var m Marketplace

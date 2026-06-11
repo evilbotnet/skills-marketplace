@@ -31,6 +31,9 @@ func initFixtureRepo(t *testing.T) string {
 		}
 	}
 	run("init", "-b", "main")
+	if err := os.WriteFile(filepath.Join(dir, "registry.yaml"), []byte("schema: 1\nname: fixture\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
 	if err := os.WriteFile(filepath.Join(dir, "index.yaml"), []byte("schema: 1\nitems: []\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}

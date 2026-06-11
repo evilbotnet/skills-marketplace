@@ -106,9 +106,14 @@ func Publish(ctx context.Context, req Request) (Result, error) {
 	if _, err := git("", "clone", req.MarketURL, clone); err != nil {
 		return res, fmt.Errorf("cloning marketplace: %w", err)
 	}
+	// the marketplace may live at the repo root or in marketplace/
+	root, err := registry.RootIn(clone)
+	if err != nil {
+		return res, err
+	}
 
 	// 2. new item or update?
-	itemDir := filepath.Join(clone, "skills", req.ID)
+	itemDir := filepath.Join(root, "skills", req.ID)
 	metaPath := filepath.Join(itemDir, "marketplace.yaml")
 	var version string
 	if data, err := os.ReadFile(metaPath); err == nil {
@@ -159,10 +164,10 @@ func Publish(ctx context.Context, req Request) (Result, error) {
 	if err := fsutil.CopyDir(req.SourceDir, filepath.Join(itemDir, "skill")); err != nil {
 		return res, err
 	}
-	if _, err := registryLoadValidate(clone, req.ID); err != nil {
+	if _, err := registryLoadValidate(root, req.ID); err != nil {
 		return res, err
 	}
-	if err := registry.Generate(clone); err != nil {
+	if err := registry.Generate(root); err != nil {
 		return res, err
 	}
 

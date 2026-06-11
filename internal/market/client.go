@@ -12,17 +12,22 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+
+	"github.com/evilbotnet/skills-marketplace/internal/registry"
 )
 
 type Client struct {
 	CacheDir string // e.g. ~/.cache/quiver/marketplaces
 }
 
-// Marketplace is a synced local copy of a remote marketplace repo.
+// Marketplace is a synced local copy of a remote marketplace repo. Dir is
+// the marketplace root (where index.yaml lives), which may be a
+// marketplace/ subdirectory of RepoDir in monorepo layouts.
 type Marketplace struct {
-	URL    string
-	Dir    string // local checkout path
-	Commit string // HEAD commit after sync
+	URL     string
+	RepoDir string // git checkout root
+	Dir     string // marketplace root inside the checkout
+	Commit  string // HEAD commit after sync
 }
 
 func gitAvailable() error {
@@ -49,7 +54,7 @@ func (c Client) Sync(ctx context.Context, url string) (Marketplace, error) {
 	// through a real clone like any other remote.
 	if dir, ok := localDir(url); ok {
 		commit, _ := c.git(ctx, dir, "rev-parse", "HEAD")
-		return Marketplace{URL: url, Dir: dir, Commit: strings.TrimSpace(commit)}, nil
+		return c.finish(url, dir, strings.TrimSpace(commit))
 	}
 
 	dir := c.cachePath(url)
@@ -69,7 +74,17 @@ func (c Client) Sync(ctx context.Context, url string) (Marketplace, error) {
 	if err != nil {
 		return Marketplace{}, fmt.Errorf("resolving HEAD of %s: %w", url, err)
 	}
-	return Marketplace{URL: url, Dir: dir, Commit: strings.TrimSpace(commit)}, nil
+	return c.finish(url, dir, strings.TrimSpace(commit))
+}
+
+// finish resolves the marketplace root inside the checkout (root or
+// marketplace/ subdir).
+func (c Client) finish(url, repoDir, commit string) (Marketplace, error) {
+	root, err := registry.RootIn(repoDir)
+	if err != nil {
+		return Marketplace{}, fmt.Errorf("%s: %w", url, err)
+	}
+	return Marketplace{URL: url, RepoDir: repoDir, Dir: root, Commit: commit}, nil
 }
 
 // localDir reports whether url refers to a local directory checkout.
