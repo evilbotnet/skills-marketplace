@@ -1,0 +1,6 @@
+schema: 1
+id: git-workflow
+description: Clean git hygiene - commit messages and PR tooling.
+items:
+  - conventional-commits
+  - git-helpers

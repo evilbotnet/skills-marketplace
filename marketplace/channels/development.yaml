@@ -1,0 +1,7 @@
+schema: 1
+id: development
+description: Core development workflow - reviews, debugging, and test coverage.
+items:
+  - code-review
+  - debug-root-cause
+  - test-writer

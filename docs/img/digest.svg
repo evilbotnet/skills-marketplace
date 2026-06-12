@@ -1,0 +1,35 @@
+<svg width="102ch" height="30em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve">
+    <style>
+        * {
+            font-family: Menlo, Monaco, monospace, monospace;
+            font-size: 13px;
+        }
+        tspan, text {
+            font-variant-ligatures: none;
+            dominant-baseline: central;
+            white-space: pre;
+            fill: #bbbbbb;
+        }
+        .bg {
+            stroke-width: "0.5px";
+        }
+        .bold {
+            font-weight: bold;
+        }
+        <!-- Foreground ANSI colors -->
+        .fa8 { fill: #555555; }
+        .fa10 { fill: #55ff55; }
+        .fa12 { fill: #5555ff; }
+        .fa13 { fill: #ff55ff; }
+    </style>
+    <rect width="100%" height="100%" x="0" y="0" style="fill: #000000"/>
+<text x="0ch" y="0.5em"><tspan> </tspan><tspan class="bold fa12">what&#39;s new in your subscriptions</tspan></text>
+<text x="0ch" y="2.5em"><tspan> </tspan><tspan class="fa13">channel security → claude (global)</tspan></text>
+<text x="0ch" y="3.5em"><tspan> </tspan><tspan class="bold fa12">&gt; </tspan><tspan class="fa10">[x] </tspan><tspan>dependency-audit       v1.0.0   </tspan><tspan class="fa8">Audit project dependencies for risk, bloat, and staleness.</tspan></text>
+<text x="0ch" y="4.5em"><tspan>   </tspan><tspan class="fa10">[x] </tspan><tspan>security-review        v1.0.0   </tspan><tspan class="fa8">Security-focused review of changes - authz, injection, secrets.</tspan></text>
+<text x="0ch" y="5.5em"><tspan> </tspan><tspan class="fa13">channel documentation → claude (global)</tspan></text>
+<text x="0ch" y="6.5em"><tspan>   </tspan><tspan class="fa10">[x] </tspan><tspan>changelog-writer       v1.0.0   </tspan><tspan class="fa8">Maintain a Keep-a-Changelog CHANGELOG from git history.</tspan></text>
+<text x="0ch" y="7.5em"><tspan>   </tspan><tspan class="fa10">[x] </tspan><tspan>readme-writer          v1.0.0   </tspan><tspan class="fa8">Write or refresh a README grounded in the actual codebase.</tspan></text>
+<text x="0ch" y="9.5em"><tspan> </tspan><tspan class="fa8">space toggle · enter install checked · a install all · s skip all · esc later</tspan></text>
+<text x="0ch" y="10.5em"><tspan> </tspan><tspan class="fa8">9 items</tspan></text>
+</svg>

@@ -25,6 +25,18 @@ items:
     tags:
       - git
       - plugin
+  - id: changelog-writer
+    kind: skill
+    version: 1.0.0
+    summary: Maintain a Keep-a-Changelog CHANGELOG from git history.
+    path: skills/changelog-writer
+    artifact: skills/changelog-writer/skill
+    tools:
+      - all
+    tags:
+      - docs
+      - git
+      - release
   - id: code-review
     kind: skill
     version: 1.0.0
@@ -86,3 +98,36 @@ items:
     tags:
       - docs
       - onboarding
+  - id: security-review
+    kind: skill
+    version: 1.0.0
+    summary: Security-focused review of changes - authz, injection, secrets.
+    path: skills/security-review
+    artifact: skills/security-review/skill
+    tools:
+      - all
+    tags:
+      - security
+      - review
+channels:
+  - id: development
+    description: Core development workflow - reviews, debugging, and test coverage.
+    items:
+      - code-review
+      - debug-root-cause
+      - test-writer
+  - id: documentation
+    description: Docs that match the code - READMEs and changelogs.
+    items:
+      - changelog-writer
+      - readme-writer
+  - id: git-workflow
+    description: Clean git hygiene - commit messages and PR tooling.
+    items:
+      - conventional-commits
+      - git-helpers
+  - id: security
+    description: Security posture - focused code review and dependency risk.
+    items:
+      - dependency-audit
+      - security-review

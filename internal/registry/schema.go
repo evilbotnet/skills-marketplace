@@ -97,9 +97,30 @@ func (it IndexItem) SupportsTool(tool string) bool {
 
 // Index is the generated index.yaml that the launcher consumes.
 type Index struct {
-	Schema int         `yaml:"schema"`
-	Name   string      `yaml:"name,omitempty"`
-	Items  []IndexItem `yaml:"items"`
+	Schema   int            `yaml:"schema"`
+	Name     string         `yaml:"name,omitempty"`
+	Items    []IndexItem    `yaml:"items"`
+	Channels []IndexChannel `yaml:"channels,omitempty"`
+}
+
+// Channel returns the named channel, if present.
+func (idx Index) Channel(id string) (IndexChannel, bool) {
+	for _, ch := range idx.Channels {
+		if ch.ID == id {
+			return ch, true
+		}
+	}
+	return IndexChannel{}, false
+}
+
+// Item returns the named item, if present.
+func (idx Index) Item(id string) (IndexItem, bool) {
+	for _, it := range idx.Items {
+		if it.ID == id {
+			return it, true
+		}
+	}
+	return IndexItem{}, false
 }
 
 var semverPattern = regexp.MustCompile(`^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$`)

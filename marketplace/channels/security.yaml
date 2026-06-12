@@ -1,0 +1,6 @@
+schema: 1
+id: security
+description: Security posture - focused code review and dependency risk.
+items:
+  - security-review
+  - dependency-audit

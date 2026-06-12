@@ -15,9 +15,9 @@ const (
 	claudeMarketplaceJSON = ".claude-plugin/marketplace.json"
 )
 
-// BuildIndex flattens loaded items into the index structure.
-func BuildIndex(m Marketplace, items []Item) Index {
-	idx := Index{Schema: 1, Name: m.Name}
+// BuildIndex flattens loaded items and channels into the index structure.
+func BuildIndex(m Marketplace, items []Item, channels []IndexChannel) Index {
+	idx := Index{Schema: 1, Name: m.Name, Channels: channels}
 	for _, it := range items {
 		idx.Items = append(idx.Items, IndexItem{
 			ID:       it.ID,
@@ -82,11 +82,11 @@ func renderClaudeMarketplace(m Marketplace, items []Item) ([]byte, error) {
 
 // Generate writes index.yaml and .claude-plugin/marketplace.json under root.
 func Generate(root string) error {
-	m, items, err := loadAll(root)
+	m, items, channels, err := loadAll(root)
 	if err != nil {
 		return err
 	}
-	idxBytes, err := renderIndex(BuildIndex(m, items))
+	idxBytes, err := renderIndex(BuildIndex(m, items, channels))
 	if err != nil {
 		return err
 	}
@@ -107,11 +107,11 @@ func Generate(root string) error {
 // Check verifies the committed generated files match what Generate would
 // produce. Returns an error describing staleness.
 func Check(root string) error {
-	m, items, err := loadAll(root)
+	m, items, channels, err := loadAll(root)
 	if err != nil {
 		return err
 	}
-	wantIdx, err := renderIndex(BuildIndex(m, items))
+	wantIdx, err := renderIndex(BuildIndex(m, items, channels))
 	if err != nil {
 		return err
 	}
@@ -155,14 +155,18 @@ func LoadItem(root string, entry IndexItem) (Item, error) {
 	return loadItem(root, filepath.Dir(filepath.FromSlash(entry.Path)), entry.ID, entry.Kind)
 }
 
-func loadAll(root string) (Marketplace, []Item, error) {
+func loadAll(root string) (Marketplace, []Item, []IndexChannel, error) {
 	m, err := LoadMarketplace(root)
 	if err != nil {
-		return m, nil, err
+		return m, nil, nil, err
 	}
 	items, err := LoadItems(root)
 	if err != nil {
-		return m, nil, err
+		return m, nil, nil, err
 	}
-	return m, items, nil
+	channels, err := LoadChannels(root, items)
+	if err != nil {
+		return m, nil, nil, err
+	}
+	return m, items, channels, nil
 }

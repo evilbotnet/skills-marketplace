@@ -72,9 +72,25 @@ func New() (Env, error) {
 	}, nil
 }
 
-// Config is quiver's own config.yaml: the list of marketplace repos.
+// Subscription pins a channel of a marketplace to a tool: on sync/launch,
+// updates to member items are applied and new members are offered.
+type Subscription struct {
+	Marketplace string `yaml:"marketplace"`
+	Channel     string `yaml:"channel"`
+	Tool        string `yaml:"tool"`
+	Scope       string `yaml:"scope"` // global | project
+	Auto        string `yaml:"auto"`  // all | updates | none
+}
+
+// Key identifies a subscription for cursor storage.
+func (s Subscription) Key() string {
+	return s.Marketplace + "|" + s.Channel + "|" + s.Tool
+}
+
+// Config is quiver's own config.yaml: marketplace repos and subscriptions.
 type Config struct {
-	Marketplaces []string `yaml:"marketplaces"`
+	Marketplaces  []string       `yaml:"marketplaces"`
+	Subscriptions []Subscription `yaml:"subscriptions,omitempty"`
 }
 
 func (e Env) configPath() string { return filepath.Join(e.ConfigDir, "config.yaml") }
@@ -117,5 +133,52 @@ func (e Env) AddMarketplace(url string) error {
 		}
 	}
 	c.Marketplaces = append(c.Marketplaces, url)
+	return e.SaveConfig(c)
+}
+
+// Subscribe adds a subscription, replacing any existing one with the same
+// marketplace/channel/tool triple.
+func (e Env) Subscribe(s Subscription) error {
+	switch s.Auto {
+	case "all", "updates", "none":
+	default:
+		return fmt.Errorf("invalid auto policy %q (all|updates|none)", s.Auto)
+	}
+	if s.Scope != "global" && s.Scope != "project" {
+		return fmt.Errorf("invalid scope %q (global|project)", s.Scope)
+	}
+	c, err := e.LoadConfig()
+	if err != nil {
+		return err
+	}
+	out := c.Subscriptions[:0]
+	for _, existing := range c.Subscriptions {
+		if existing.Key() != s.Key() {
+			out = append(out, existing)
+		}
+	}
+	c.Subscriptions = append(out, s)
+	return e.SaveConfig(c)
+}
+
+// Unsubscribe removes a subscription; installed items stay installed.
+func (e Env) Unsubscribe(channel, tool string) error {
+	c, err := e.LoadConfig()
+	if err != nil {
+		return err
+	}
+	out := c.Subscriptions[:0]
+	found := false
+	for _, s := range c.Subscriptions {
+		if s.Channel == channel && s.Tool == tool {
+			found = true
+			continue
+		}
+		out = append(out, s)
+	}
+	if !found {
+		return fmt.Errorf("no subscription to %q for %s", channel, tool)
+	}
+	c.Subscriptions = out
 	return e.SaveConfig(c)
 }

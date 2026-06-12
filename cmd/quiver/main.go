@@ -14,8 +14,13 @@ usage:
   quiver                      open the TUI
   quiver market add <url>     register a marketplace repo
   quiver market list          list registered marketplaces
-  quiver sync                 fetch/refresh all marketplaces
+  quiver sync                 fetch marketplaces + apply subscriptions
   quiver list                 list available items across marketplaces
+  quiver channels             list subscribable channels
+  quiver subscribe <channel> --tool <tool> [--scope global|project]
+                             [--auto all|updates|none]   (default: updates)
+  quiver unsubscribe <channel> --tool <tool>
+  quiver subscriptions        list subscriptions and sync state
   quiver install <id> --tool <tool> [--scope global|project] [--market <url>]
   quiver uninstall <id> --tool <tool> [--force]
   quiver profiles list
@@ -54,6 +59,14 @@ func run(args []string) error {
 		return cmdMarket(args[1:])
 	case "sync":
 		return cmdSync(args[1:])
+	case "channels":
+		return cmdChannels(args[1:])
+	case "subscribe":
+		return cmdSubscribe(args[1:])
+	case "unsubscribe":
+		return cmdUnsubscribe(args[1:])
+	case "subscriptions":
+		return cmdSubscriptions(args[1:])
 	case "list":
 		return cmdList(args[1:])
 	case "install":

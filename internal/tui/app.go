@@ -16,6 +16,7 @@ import (
 	"github.com/evilbotnet/skills-marketplace/internal/app"
 	"github.com/evilbotnet/skills-marketplace/internal/market"
 	"github.com/evilbotnet/skills-marketplace/internal/registry"
+	"github.com/evilbotnet/skills-marketplace/internal/subscription"
 )
 
 type screen int
@@ -27,6 +28,7 @@ const (
 	screenProfiles
 	screenProfileForm
 	screenLauncher
+	screenDigest
 )
 
 // entry pairs an index item with the marketplace checkout it came from.
@@ -71,12 +73,17 @@ type Model struct {
 	profiles profilesModel
 	form     formModel
 	launcher launcherModel
+	digest   digestModel
 
 	// Pending is set when the user confirmed a launch; main() execs it.
 	Pending *PendingLaunch
 }
 
-type itemsLoadedMsg struct{ entries []entry }
+type itemsLoadedMsg struct {
+	entries []entry
+	plans   []subscription.Plan // subscription plans with pending new items
+	applied int                 // count of auto-applied subscription updates
+}
 type errMsg struct{ err error }
 type statusMsg struct{ text string }
 
@@ -110,12 +117,14 @@ func loadItems(env app.Env) tea.Cmd {
 			return errMsg{fmt.Errorf("no marketplaces registered — run `quiver market add <git-url>` first")}
 		}
 		var entries []entry
+		markets := map[string]market.Marketplace{}
 		for _, url := range cfg.Marketplaces {
 			mkt, err := env.Market.Sync(context.Background(), url)
 			if err != nil {
 				return errMsg{err}
 			}
 			_ = env.State.MarkSync(mkt.URL, mkt.Commit)
+			markets[url] = mkt
 			idx, err := registry.LoadIndex(mkt.Dir)
 			if err != nil {
 				return errMsg{fmt.Errorf("%s: %w", url, err)}
@@ -124,7 +133,31 @@ func loadItems(env app.Env) tea.Cmd {
 				entries = append(entries, entry{item: it, mkt: mkt})
 			}
 		}
-		return itemsLoadedMsg{entries}
+
+		// subscription pass: auto-apply per policy, collect pending digests
+		var plans []subscription.Plan
+		applied := 0
+		for _, sub := range cfg.Subscriptions {
+			mkt, ok := markets[sub.Marketplace]
+			if !ok {
+				continue
+			}
+			plan, err := subscription.Build(env, sub, mkt)
+			if err != nil {
+				return errMsg{err}
+			}
+			done, err := subscription.Apply(env, plan)
+			if err != nil {
+				return errMsg{err}
+			}
+			applied += len(done)
+			if sub.Auto != "all" && len(plan.New) > 0 {
+				plans = append(plans, plan)
+			} else if err := subscription.MarkSeen(env, plan); err != nil {
+				return errMsg{err}
+			}
+		}
+		return itemsLoadedMsg{entries: entries, plans: plans, applied: applied}
 	}
 }
 
@@ -142,6 +175,13 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		m.list.SetItems(items)
 		m.status = fmt.Sprintf("%d items", len(msg.entries))
+		if msg.applied > 0 {
+			m.status += fmt.Sprintf(" · %d subscription update(s) applied", msg.applied)
+		}
+		m.digest = newDigestModel(msg.plans)
+		if m.digest.hasContent() && m.screen == screenBrowse {
+			m.screen = screenDigest
+		}
 		return m, nil
 	case errMsg:
 		m.errMsg = msg.err.Error()
@@ -165,6 +205,8 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m.updateForm(msg)
 	case screenLauncher:
 		return m.updateLauncher(msg)
+	case screenDigest:
+		return m.updateDigest(msg)
 	}
 	return m, nil
 }
@@ -227,6 +269,8 @@ func (m Model) View() string {
 		body = m.form.view()
 	case screenLauncher:
 		body = m.launcher.view()
+	case screenDigest:
+		body = m.digest.view()
 	}
 	footer := ""
 	if m.errMsg != "" {

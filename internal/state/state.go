@@ -32,10 +32,20 @@ type marketplaceInfo struct {
 	Commit   string    `json:"commit"`
 }
 
+// SubCursor is per-subscription sync state: when we last synced and which
+// channel members the user has already been offered (so the what's-new
+// digest never re-prompts about an item they skipped).
+type SubCursor struct {
+	LastSync time.Time `json:"last_sync"`
+	Commit   string    `json:"commit"`
+	Seen     []string  `json:"seen,omitempty"`
+}
+
 type file struct {
-	Version      int                        `json:"version"`
-	Marketplaces map[string]marketplaceInfo `json:"marketplaces"`
-	Installs     []Record                   `json:"installs"`
+	Version       int                        `json:"version"`
+	Marketplaces  map[string]marketplaceInfo `json:"marketplaces"`
+	Installs      []Record                   `json:"installs"`
+	Subscriptions map[string]SubCursor       `json:"subscriptions,omitempty"`
 }
 
 type Store struct {
@@ -109,6 +119,28 @@ func (s Store) RemoveInstall(r Record) error {
 		out = append(out, existing)
 	}
 	f.Installs = out
+	return s.save(f)
+}
+
+// Cursor returns the sync cursor for a subscription key.
+func (s Store) Cursor(key string) (SubCursor, error) {
+	f, err := s.load()
+	if err != nil {
+		return SubCursor{}, err
+	}
+	return f.Subscriptions[key], nil
+}
+
+// SetCursor stores a subscription's sync cursor.
+func (s Store) SetCursor(key string, c SubCursor) error {
+	f, err := s.load()
+	if err != nil {
+		return err
+	}
+	if f.Subscriptions == nil {
+		f.Subscriptions = map[string]SubCursor{}
+	}
+	f.Subscriptions[key] = c
 	return s.save(f)
 }
 

@@ -47,6 +47,35 @@ environment (secret values are never displayed), confirm:
 
 ![launch preview](docs/img/launch.svg)
 
+## Channels & subscriptions
+
+Channels are curated categories defined in the marketplace
+(`channels/<id>.yaml`) — this template ships **development**, **security**,
+**documentation**, and **git-workflow**. Subscribing pins a channel to a
+tool; from then on quiver keeps you current, RSS-style, with git as the
+feed:
+
+```sh
+quiver channels                                  # what can I subscribe to?
+quiver subscribe development --tool claude       # auto=updates (default)
+quiver subscribe security --tool opencode --auto all
+```
+
+On `quiver sync` and before each launch (hourly TTL; `--no-sync` to skip):
+
+- **updates** to installed items apply automatically — unless you modified
+  your local copy, which is never clobbered (you'll be nudged toward
+  `quiver publish` instead)
+- **new** channel members show up in a what's-new digest at TUI startup —
+  accept, pick, or skip (skipped items aren't re-offered); with
+  `--auto all` they install hands-off
+
+![subscription digest](docs/img/digest.svg)
+
+Unsubscribing never uninstalls anything. Because subscriptions act on
+merge, channel edits deserve the same review rigor as code — consider
+CODEOWNERS on `channels/` in your marketplace repo.
+
 Everything is also scriptable:
 
 ```sh

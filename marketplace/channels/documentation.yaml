@@ -1,0 +1,6 @@
+schema: 1
+id: documentation
+description: Docs that match the code - READMEs and changelogs.
+items:
+  - readme-writer
+  - changelog-writer

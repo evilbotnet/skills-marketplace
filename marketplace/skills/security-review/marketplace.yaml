@@ -1,0 +1,21 @@
+schema: 1
+id: security-review
+kind: skill
+version: 1.0.0
+summary: Security-focused review of changes - authz, injection, secrets.
+description: |
+  A dedicated security pass over a diff, branch, or subsystem: missing
+  authorization checks, injection (SQL/command/path/template), unsafe
+  deserialization, secrets in code or config, weak crypto, and unsafe
+  defaults. Reports exploitability, not just pattern matches.
+usage: |
+  Point it at staged changes, a branch, or a directory. Each finding
+  explains the attack path and a concrete fix. Pairs well with
+  dependency-audit for full-surface reviews.
+examples:
+  - prompt: "Security review my staged changes"
+  - prompt: "Review src/api/ for authz gaps and injection"
+    note: "Scoped to one subsystem"
+tools: [all]
+tags: [security, review]
+maintainer: evilbotnet

@@ -50,6 +50,25 @@ owner: ...                 # optional
 - **plugin** — `plugin/` directory containing a Claude Code plugin
   (`.claude-plugin/plugin.json` + skills/commands/hooks). Claude Code only.
 
+## Channels
+
+`channels/<id>.yaml` defines a curated, subscribable category:
+
+```yaml
+schema: 1
+id: development            # must match the filename
+description: Core development workflow.
+items: [code-review, debug-root-cause]   # explicit members
+include_tags: [quality]    # optional: union in all items with these tags
+profile_hint: team-litellm # optional: suggested launcher profile (non-secret)
+```
+
+Membership = explicit `items` ∪ items matching `include_tags`, resolved at
+`registry gen` time into `index.yaml` so subscribers never re-evaluate tag
+rules. `registry check` fails CI when a channel references an unknown item.
+Subscriptions install on merge — gate `channels/` edits with the same
+review rigor as the skills themselves (CODEOWNERS recommended).
+
 ## Generated files
 
 `quiver registry gen <dir>` regenerates `index.yaml` (the flattened catalog

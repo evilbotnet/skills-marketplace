@@ -108,7 +108,11 @@ func cmdSync(args []string) error {
 		}
 		fmt.Printf("synced %s @ %s\n", url, commit)
 	}
-	return nil
+	cfg, err := env.LoadConfig()
+	if err != nil {
+		return err
+	}
+	return runSubscriptionSync(env, cfg.Subscriptions, markets, true)
 }
 
 func cmdList(args []string) error {
@@ -308,6 +312,7 @@ func cmdLaunch(args []string) error {
 	profileName := fs.String("profile", "", "profile to apply")
 	printEnv := fs.Bool("print-env", false, "print the launch plan and exit without launching")
 	yes := fs.Bool("yes", false, "apply config writes without prompting")
+	noSync := fs.Bool("no-sync", false, "skip the pre-launch subscription sync")
 	if err := fs.Parse(args[1:]); err != nil {
 		return err
 	}
@@ -318,6 +323,9 @@ func cmdLaunch(args []string) error {
 	env, err := app.New()
 	if err != nil {
 		return err
+	}
+	if !*noSync && !*printEnv {
+		syncSubscriptionsForLaunch(env, toolID)
 	}
 
 	var l adapter.Launch

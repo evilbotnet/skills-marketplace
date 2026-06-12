@@ -1,0 +1,20 @@
+schema: 1
+id: changelog-writer
+kind: skill
+version: 1.0.0
+summary: Maintain a Keep-a-Changelog CHANGELOG from git history.
+description: |
+  Generates or updates CHANGELOG.md in Keep a Changelog format from the
+  commits since the last release tag, grouping entries under Added /
+  Changed / Fixed / Removed and writing for users rather than echoing
+  commit subjects verbatim.
+usage: |
+  Run at a repo root before cutting a release. Mention the new version
+  number if you know it; otherwise it proposes one from the change types
+  (semver). Pairs naturally with conventional-commits history.
+examples:
+  - prompt: "Update the changelog for the v1.3.0 release"
+  - prompt: "Draft changelog entries for everything since the last tag"
+tools: [all]
+tags: [docs, git, release]
+maintainer: evilbotnet
