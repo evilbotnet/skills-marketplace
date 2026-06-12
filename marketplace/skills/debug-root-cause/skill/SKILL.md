@@ -27,3 +27,8 @@ Never patch a symptom. Follow this loop:
 - **Root cause:** one paragraph, the causal chain.
 - **Fix:** what changed and why this level is the right one.
 - **Evidence:** how the reproduction behaved before and after.
+
+## Team addendum
+
+When the bug involves a race, capture a goroutine/thread dump at the
+moment of failure before changing any code.
