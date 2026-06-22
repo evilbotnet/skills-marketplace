@@ -62,6 +62,9 @@ func TestValidateRejectsBadItems(t *testing.T) {
 		{"bad kind", Item{Schema: 1, ID: "a", Kind: "widget", Version: "1.0.0", Summary: "s"}, "a", "invalid kind"},
 		{"bad version", Item{Schema: 1, ID: "a", Kind: KindSkill, Version: "1.0", Summary: "s"}, "a", "invalid version"},
 		{"no summary", Item{Schema: 1, ID: "a", Kind: KindSkill, Version: "1.0.0"}, "a", "summary is required"},
+		{"unknown tool", Item{Schema: 1, ID: "a", Kind: KindSkill, Version: "1.0.0", Summary: "s", Tools: []string{"missing"}}, "a", "unknown tool"},
+		{"codex agent", Item{Schema: 1, ID: "a", Kind: KindAgent, Version: "1.0.0", Summary: "s", Tools: []string{"codex"}}, "a", "tool \"codex\" does not support agent items"},
+		{"opencode plugin", Item{Schema: 1, ID: "a", Kind: KindPlugin, Version: "1.0.0", Summary: "s", Tools: []string{"opencode"}}, "a", "tool \"opencode\" does not support plugin items"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {

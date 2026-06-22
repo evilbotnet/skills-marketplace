@@ -18,6 +18,24 @@ const (
 
 var Kinds = []Kind{KindSkill, KindAgent, KindPlugin}
 
+var toolKindSupport = map[string]map[Kind]bool{
+	"claude": {
+		KindSkill:  true,
+		KindAgent:  true,
+		KindPlugin: true,
+	},
+	"opencode": {
+		KindSkill: true,
+		KindAgent: true,
+	},
+	"codex": {
+		KindSkill: true,
+	},
+	"pi": {
+		KindSkill: true,
+	},
+}
+
 // idPattern matches the Agent Skills standard naming rules: lowercase
 // alphanumeric segments separated by single hyphens, max 64 chars.
 var idPattern = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
@@ -147,6 +165,18 @@ func (it Item) Validate(dirName string) error {
 	}
 	if it.Summary == "" {
 		return fmt.Errorf("item %q: summary is required", it.ID)
+	}
+	for _, tool := range it.Tools {
+		if tool == "all" {
+			continue
+		}
+		supports, ok := toolKindSupport[tool]
+		if !ok {
+			return fmt.Errorf("item %q: unknown tool %q", it.ID, tool)
+		}
+		if !supports[it.Kind] {
+			return fmt.Errorf("item %q: tool %q does not support %s items", it.ID, tool, it.Kind)
+		}
 	}
 	return nil
 }
