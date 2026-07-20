@@ -109,6 +109,22 @@ items:
     tags:
       - security
       - review
+  - id: x-twitter-scraper
+    kind: skill
+    version: 2.5.4
+    summary: Research X data and build approved workflows with Xquik.
+    path: skills/x-twitter-scraper
+    artifact: skills/x-twitter-scraper/skill
+    tools:
+      - all
+    tags:
+      - xquik
+      - twitter
+      - x
+      - research
+      - mcp
+      - api
+      - automation
 channels:
   - id: development
     description: Core development workflow - reviews, debugging, and test coverage.

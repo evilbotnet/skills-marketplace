@@ -23,8 +23,8 @@ func TestLoadItemsReferenceTree(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(items) != 9 {
-		t.Fatalf("got %d items, want 9", len(items))
+	if len(items) != 10 {
+		t.Fatalf("got %d items, want 10", len(items))
 	}
 	byID := map[string]Item{}
 	for _, it := range items {
@@ -62,6 +62,7 @@ func TestValidateRejectsBadItems(t *testing.T) {
 		{"bad kind", Item{Schema: 1, ID: "a", Kind: "widget", Version: "1.0.0", Summary: "s"}, "a", "invalid kind"},
 		{"bad version", Item{Schema: 1, ID: "a", Kind: KindSkill, Version: "1.0", Summary: "s"}, "a", "invalid version"},
 		{"no summary", Item{Schema: 1, ID: "a", Kind: KindSkill, Version: "1.0.0"}, "a", "summary is required"},
+		{"unsupported tool", Item{Schema: 1, ID: "a", Kind: KindSkill, Version: "1.0.0", Summary: "s", Tools: []string{"claud"}}, "a", "unsupported tool"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -90,8 +91,8 @@ func TestGenerateAndCheck(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(idx.Items) != 9 {
-		t.Fatalf("index has %d items, want 9", len(idx.Items))
+	if len(idx.Items) != 10 {
+		t.Fatalf("index has %d items, want 10", len(idx.Items))
 	}
 	if len(idx.Channels) != 4 {
 		t.Fatalf("index has %d channels, want 4", len(idx.Channels))

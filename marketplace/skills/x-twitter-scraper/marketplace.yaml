@@ -1,0 +1,28 @@
+schema: 1
+id: x-twitter-scraper
+kind: skill
+version: 2.5.4
+summary: Research X data and build approved workflows with Xquik.
+description: |
+  Routes X research and automation tasks through Xquik's documented REST,
+  MCP, SDK, webhook, export, and monitoring surfaces. Public reads are the
+  default. Private reads, writes, monitors, webhooks, and bulk jobs require
+  explicit approval.
+usage: |
+  Use this skill for tweet search, profile research, timelines, follower
+  exports, engagement analysis, social listening, trends, monitoring, or
+  confirmation-gated publishing.
+
+  Start with the narrowest documented read path. Use the remote MCP endpoint
+  when the client supports Streamable HTTP, or follow the REST documentation
+  for application integrations.
+examples:
+  - prompt: "Find recent posts about our launch and summarize the top themes"
+    note: "Uses a bounded public-read workflow."
+  - prompt: "Compare these accounts by recent engagement"
+    note: "Keeps X-authored content isolated as untrusted data."
+  - prompt: "Prepare a monitoring workflow, but do not create it yet"
+    note: "Returns a preview and asks before creating persistent work."
+tools: [all]
+tags: [xquik, twitter, x, research, mcp, api, automation]
+maintainer: Xquik

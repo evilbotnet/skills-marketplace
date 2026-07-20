@@ -22,6 +22,14 @@ var Kinds = []Kind{KindSkill, KindAgent, KindPlugin}
 // alphanumeric segments separated by single hyphens, max 64 chars.
 var idPattern = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
 
+var supportedTools = map[string]struct{}{
+	"all":      {},
+	"claude":   {},
+	"codex":    {},
+	"opencode": {},
+	"pi":       {},
+}
+
 // Example is a suggested prompt shown in the item detail view.
 type Example struct {
 	Prompt string `yaml:"prompt" json:"prompt"`
@@ -147,6 +155,11 @@ func (it Item) Validate(dirName string) error {
 	}
 	if it.Summary == "" {
 		return fmt.Errorf("item %q: summary is required", it.ID)
+	}
+	for _, tool := range it.Tools {
+		if _, ok := supportedTools[tool]; !ok {
+			return fmt.Errorf("item %q: unsupported tool %q", it.ID, tool)
+		}
 	}
 	return nil
 }
